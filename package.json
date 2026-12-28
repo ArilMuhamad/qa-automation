@@ -4,6 +4,9 @@
   "description": "QA Web E2E Automation Testing with Playwright & GitHub Actions",
   "scripts": {
     "test": "playwright test",
+    "test:dev": "ENV=dev playwright test",
+    "test:staging": "ENV=staging playwright test",
+    "test:prod": "ENV=prod playwright test",
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
     "report": "playwright show-report"
