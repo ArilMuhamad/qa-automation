@@ -1,0 +1,35 @@
+name: QA Tests - Production
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 2 * * *' # setiap hari jam 09:00 WIB
+
+jobs:
+  test-prod:
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    env:
+      ENV: prod
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright smoke tests (Production)
+        run: npx playwright test tests/smoke.spec.ts
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report-prod
+          path: playwright-report/
+          retention-days: 30
